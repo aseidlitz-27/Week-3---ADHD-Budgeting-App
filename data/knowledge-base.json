@@ -1,0 +1,239 @@
+{
+  "meta": {
+    "name": "ADHD Budgeting Coach — Closed-RAG Knowledge Base",
+    "description": "The curated, private knowledge base the coach is allowed to answer from. Every chunk carries a source. Research chunks are grounded in the project's Week 2 research report; app chunks describe how the ADHD Budgeting App works. The coach must not use the open web or the model's general knowledge — only these chunks plus the signed-in user's own financial records.",
+    "confidence_key": {
+      "authoritative": "Government / standards body / peer-reviewed research",
+      "secondary": "Recognized nonprofit or university summary",
+      "heuristic": "Sound, widely-agreed practitioner guidance; not from a controlled study",
+      "app": "A documented behavior of the ADHD Budgeting App itself"
+    },
+    "version": "2026-12-07"
+  },
+  "chunks": [
+    {
+      "id": "kb-adhd-what",
+      "title": "What ADHD is",
+      "topic": "understanding-adhd",
+      "confidence": "authoritative",
+      "source": "CDC, About ADHD (cdc.gov/adhd)",
+      "text": "Attention-deficit/hyperactivity disorder (ADHD) is, per the U.S. CDC, one of the most common neurodevelopmental disorders. It usually first appears in childhood and often lasts into adulthood. People with ADHD may have trouble paying attention, controlling impulsive behaviors (acting without thinking about the result), or being overly active. It is neurodevelopmental — related to how the brain grows and develops — not a matter of laziness, intelligence, or willpower. Genetics plays a major role."
+    },
+    {
+      "id": "kb-adhd-types",
+      "title": "The three presentations of ADHD",
+      "topic": "understanding-adhd",
+      "confidence": "authoritative",
+      "source": "CDC, About ADHD (cdc.gov/adhd)",
+      "text": "The CDC describes three presentations of ADHD, defined by which symptoms are strongest: predominantly inattentive, predominantly hyperactive-impulsive, and combined. This matters for money because an inattentive person and a hyperactive-impulsive person struggle with budgeting differently, so one rigid approach will not serve both. Research links financial trouble such as late payments and debt more strongly to hyperactive-impulsive symptoms than to inattentive ones."
+    },
+    {
+      "id": "kb-exec-function",
+      "title": "Executive function — the mechanism underneath",
+      "topic": "understanding-adhd",
+      "confidence": "authoritative",
+      "source": "Harvard Center on the Developing Child; CHADD",
+      "text": "The day-to-day impact of ADHD is best understood through executive function, the brain's self-management system. Harvard's Center on the Developing Child defines three core skills: working memory (the ability to hold information in mind and use it), inhibitory control (the ability to resist temptations and distractions and pause before acting), and cognitive flexibility (the capacity to switch gears and adjust to changing demands). CHADD adds task initiation — getting started on a task — as a frequent sticking point."
+    },
+    {
+      "id": "kb-time-blindness",
+      "title": "Time blindness and why bills get forgotten",
+      "topic": "understanding-adhd",
+      "confidence": "authoritative",
+      "source": "Frontiers in Human Neuroscience (time-perception review, via PMC)",
+      "text": "A peer-reviewed review reports that time perception is consistently found to be severely impaired in people with ADHD, and that working memory is the executive function most strongly correlated with time perception. In plain terms: anticipating future obligations and saving for later are genuinely harder, not careless. This is why a bill that exists only in an email, out of sight, is easily forgotten — and why a budgeting tool for ADHD should surface deadlines proactively rather than expect the person to remember them."
+    },
+    {
+      "id": "kb-why-budgeting-hard",
+      "title": "Why budgeting is hard with ADHD — a stack of executive-function tasks",
+      "topic": "understanding-adhd",
+      "confidence": "secondary",
+      "source": "ADHD Budgeting Research Report (synthesis of CFPB + Harvard)",
+      "text": "The core insight: every step of budgeting is an executive-function task, and budgeting demands several at once. Tracking where money goes needs task initiation and sustained attention (a boring, non-rewarding daily task — the hardest kind to start and persist at). Noting when bills are due needs working memory and time perception (the time-blindness failure point). Staying within a plan needs inhibitory control (linked to more impulsive buying). Keeping the plan checked and adjusted needs planning and follow-through over a long, unrewarding horizon — the weakest link. Budgeting is not one skill ADHD impairs; it is a stack of them."
+    },
+    {
+      "id": "kb-impulse-research",
+      "title": "What research shows about ADHD and money (with honest caveats)",
+      "topic": "understanding-adhd",
+      "confidence": "authoritative",
+      "source": "PLOS ONE (2020), pone.0239343; plus a Dutch study",
+      "text": "A PLOS ONE study of 1,292 adults found those with ADHD reported more impulse buying, more avoidant or spontaneous financial decisions, and less saving. An honest caveat: in that study the money associations weakened and lost statistical significance once personality and depression were controlled for. A separate Dutch study found adults with ADHD scored lower specifically on awareness of when bills arrive and on having a reserve fund, independent of income. There is no study testing a budgeting intervention built specifically for ADHD, so the evidence points toward designing tools that carry the load rather than trying to train discipline."
+    },
+    {
+      "id": "kb-carry-the-load",
+      "title": "Master principle — carry the executive-function load, don't demand it",
+      "topic": "strategy",
+      "confidence": "secondary",
+      "source": "ADHD Budgeting Research Report, Section 9 (design principles)",
+      "text": "The master design principle for ADHD money tools: carry the executive-function load, don't demand it. If a feature asks the user to supply executive function (remember, initiate, sustain attention, resist impulse), it is suspect. If it supplies executive function for them, it is on-strategy. The research does not support trying to train people with ADHD into disciplined budgeters; it points toward building tools that do the remembering, tracking, and timing for them. Practically: never shame a lapse, and make the tool do the work the brain finds hardest."
+    },
+    {
+      "id": "kb-budget-definition",
+      "title": "What a budget actually is — an ongoing process, not willpower",
+      "topic": "budgeting-basics",
+      "confidence": "authoritative",
+      "source": "CFPB, Budgeting: how to create a budget and stick with it",
+      "text": "Per the U.S. Consumer Financial Protection Bureau (CFPB), a budget is not a one-time act of willpower but an ongoing process. The CFPB lays out four recurring activities: (1) list every source of income, (2) track where the money actually goes — which the CFPB calls the heaviest lift, (3) note when bills are due, and (4) combine those into a working plan you keep checking and adjusting. A budget you set once and never revisit is not really a budget; the checking-and-adjusting is the point."
+    },
+    {
+      "id": "kb-cashflow",
+      "title": "The cash-flow view — timing, not just totals",
+      "topic": "budgeting-basics",
+      "confidence": "authoritative",
+      "source": "CFPB, Creating a cash flow budget (tool)",
+      "text": "The CFPB offers a cash-flow budget that tracks when money arrives and leaves, built specifically for people who come up short at the end of the month even though total income covers the bills. For ADHD this timing-based view is central: knowing you have enough 'on paper' for the month does not help if rent is due before payday. A good ADHD budgeting tool answers 'what is safe to spend right now, given what is coming', not just 'what is my monthly total'."
+    },
+    {
+      "id": "kb-track-spending",
+      "title": "Tracking where your money goes — the heaviest lift",
+      "topic": "budgeting-basics",
+      "confidence": "heuristic",
+      "source": "CFPB (heaviest lift) + ADHD Budgeting App design",
+      "text": "The CFPB calls tracking where money goes the heaviest lift of budgeting, and for ADHD it is the hardest step because it is a boring, repeated task that needs initiation and sustained attention. The ADHD-friendly answer is to automate capture rather than require daily manual logging: transactions come in automatically and are categorized for you, so the tracking happens without a daily act of discipline. The user's job shrinks to reviewing and occasionally correcting a category, not entering every purchase."
+    },
+    {
+      "id": "kb-automate-capture",
+      "title": "Automate the heaviest lift (automatic spending capture)",
+      "topic": "strategy",
+      "confidence": "secondary",
+      "source": "ADHD Budgeting Research Report, Section 9 #1",
+      "text": "Design principle 1: automate the heaviest lift. Capture transactions automatically rather than requiring manual logging, because tracking is the CFPB's heaviest lift and ADHD's weakest point is task initiation. If manual entry exists at all, it should be near-instant and optional. The goal is that spending is tracked whether or not the user remembers to do anything."
+    },
+    {
+      "id": "kb-externalize-memory",
+      "title": "Externalize memory and time — make money impossible to forget",
+      "topic": "strategy",
+      "confidence": "secondary",
+      "source": "ADHD Budgeting Research Report, Section 9 #2 (COGA)",
+      "text": "Design principle 2, the most ADHD-specific one: externalize memory and time so money is impossible to forget. The tool should hold the bill calendar, balances, and deadlines, and push reminders to the user before bills are due, rather than relying on the user to remember. This directly addresses time blindness and the finding that ADHD adults have lower awareness of when bills arrive. A reminder that arrives after a due date has already failed; it must come early enough to act on."
+    },
+    {
+      "id": "kb-safe-to-spend-concept",
+      "title": "Help at the moment of decision — 'safe to spend today'",
+      "topic": "strategy",
+      "confidence": "secondary",
+      "source": "ADHD Budgeting Research Report, Section 9 #3",
+      "text": "Design principle 3: help at the moment of decision, not in a monthly report. Compress the cash-flow idea into a single, glanceable 'safe to spend today' number, delivered before a purchase. This meets impulsivity with information exactly when it matters — at the point of deciding whether to buy — instead of in a report the person reads later, if ever. A number you see before you spend can change the decision; a report you read afterward cannot."
+    },
+    {
+      "id": "kb-one-decision",
+      "title": "One decision per screen — reduce cognitive load",
+      "topic": "strategy",
+      "confidence": "authoritative",
+      "source": "W3C COGA, 'Avoid Too Much Content' pattern",
+      "text": "W3C's COGA cognitive-accessibility guidance recommends five or fewer main choices per screen, pushing non-essential links to the footer, because busy pages can cause cognitive overload, anxiety, and loss of focus. For an ADHD budgeting tool this means one decision per screen, progressive disclosure, and a calm, sparse interface — treated as a functional requirement, not decoration. Fewer choices on screen protects working memory and attention."
+    },
+    {
+      "id": "kb-frictionless-start",
+      "title": "Make starting frictionless",
+      "topic": "strategy",
+      "confidence": "secondary",
+      "source": "ADHD Budgeting Research Report, Section 9 #5",
+      "text": "Design principle 5: make starting frictionless. Use one-tap core actions, a short guided setup wizard, and ask only for information that is actually needed. Because task initiation is a core ADHD difficulty, any friction at the start can stop a person before they begin. The easier it is to start, the more likely the tool gets used at all."
+    },
+    {
+      "id": "kb-reward-no-shame",
+      "title": "Reward progress; never shame; make re-entry frictionless",
+      "topic": "strategy",
+      "confidence": "heuristic",
+      "source": "ADHD Budgeting Research Report, Section 9 #6",
+      "text": "Design principle 6: reward progress and never shame. Celebrate small wins, and make re-entry after a lapse frictionless and judgment-free. Avoidance is a common ADHD coping response, and shame triggers more avoidance — so a tool that scolds a person for falling behind makes the problem worse. When someone comes back after ignoring their money for a while, the right response is a calm catch-up, not a guilt trip. (The shame-avoidance problem is well grounded; the specific motivational mechanics are reasoned design, not a cited ADHD study.)"
+    },
+    {
+      "id": "kb-predictable-personal",
+      "title": "Be predictable and personalizable",
+      "topic": "strategy",
+      "confidence": "secondary",
+      "source": "W3C COGA + WCAG 3.2; ADHD Budgeting Research Report #7",
+      "text": "Design principle 7: be predictable and personalizable. Use consistent navigation and familiar patterns (supporting cognitive flexibility), and give the user control over notifications, density, and reminder style (supporting the fact that ADHD presents differently in different people). Predictability lowers the mental cost of using the tool; personalization lets one tool fit inattentive, hyperactive-impulsive, and combined users."
+    },
+    {
+      "id": "kb-impulse-tactics",
+      "title": "Practical tactics for impulse spending",
+      "topic": "impulse-spending",
+      "confidence": "heuristic",
+      "source": "Practitioner guidance grounded in CFPB cash-flow + report design principles",
+      "text": "Impulse buying is linked to inhibitory control, which ADHD makes harder, so the most reliable tactics remove the need for in-the-moment willpower. Check a 'safe to spend today' number before buying, so the decision meets real information. Add a small delay to non-essential purchases (for example, a wait-a-day rule) so the impulse has to survive past the moment. Keep the full balance out of sight when it tempts over-spending, and rely on the safe-to-spend figure instead. Pre-decide routine spending (groceries, subscriptions) so fewer purchases are live decisions. These reduce the number of moments where willpower has to win."
+    },
+    {
+      "id": "kb-bills-strategy",
+      "title": "Staying on top of bills and deadlines",
+      "topic": "bills",
+      "confidence": "heuristic",
+      "source": "CFPB + ADHD Budgeting App design",
+      "text": "Because of time blindness, the safest approach to bills is to never rely on remembering them. Let the tool hold every bill with its due date and recurrence, and send a reminder a few days ahead — early enough to move money if needed. Watch for subscriptions, which are easy to forget and quietly recurring. When a bill is paid, record it so it stops counting against what is safe to spend. The aim is that a bill is never missed because it was out of sight."
+    },
+    {
+      "id": "kb-accessibility",
+      "title": "ADHD as a cognitive accessibility need",
+      "topic": "understanding-adhd",
+      "confidence": "authoritative",
+      "source": "W3C WAI, Cognitive Accessibility; WCAG 2.2 AA + COGA",
+      "text": "The W3C (which writes the web's accessibility standards) explicitly names ADHD as a cognitive and learning disability that affects how people process information — perception, memory, attention, problem solving. The barrier model of disability says a person is disabled not purely by their condition but by an environment that wasn't built for them: a 40-field form is a staircase for working memory, a bill buried in email is a staircase for time blindness, daily manual logging is a staircase for task initiation. These barriers are design choices; cognitive accessibility is the ramp. The ADHD Budgeting App is built to WCAG 2.2 AA plus the COGA 'Content Usable' patterns."
+    },
+    {
+      "id": "kb-app-what",
+      "title": "What the Budget Coach is — and its boundaries",
+      "topic": "about-the-coach",
+      "confidence": "app",
+      "source": "ADHD Budgeting App — Budget Coach (this app)",
+      "text": "The Budget Coach is a calm, conversational money coach for adults with ADHD. It is a Closed-RAG assistant: it answers only from two private sources — this curated knowledge base, and the signed-in user's own financial records in the ADHD Budgeting App — and never from the open internet or the model's general knowledge. It can hold a guided conversation, remember the thread, and help the user build a simple plan toward a goal. It cannot give regulated financial, tax, investment, or legal advice, and if a question falls outside its data it says so plainly rather than guessing."
+    },
+    {
+      "id": "kb-app-data-visible",
+      "title": "What data the coach can see",
+      "topic": "about-the-coach",
+      "confidence": "app",
+      "source": "ADHD Budgeting App — database (owner-only RLS)",
+      "text": "After the user logs in, the coach can read only that user's own records, enforced by the database's owner-only Row Level Security: their accounts and balances, transactions (what they spent, at which merchant, in which category, and when), bills (name, amount, due date, recurrence, paid or unpaid, and whether it is a subscription), income sources, categories, and settings such as their safe-to-spend buffer. It cannot see anyone else's data, and it cannot see bank login credentials — the app uses simulated, revocable connections and fake transaction data by design."
+    },
+    {
+      "id": "kb-app-safe-to-spend",
+      "title": "How 'safe to spend' is calculated in the app",
+      "topic": "about-the-coach",
+      "confidence": "app",
+      "source": "ADHD Budgeting App — ADR-0007 (safe-to-spend definition)",
+      "text": "In the ADHD Budgeting App, 'safe to spend' is money the user can spend now without putting upcoming obligations at risk. It starts from current balances, subtracts bills that are still unpaid and coming up, and keeps a personal safety buffer the user sets. Paid bills are not subtracted again, because once a bill is paid it already shows up as a transaction. The result is a single number meant to be checked before spending, not a monthly report read afterward."
+    },
+    {
+      "id": "kb-app-count-once",
+      "title": "Why money is only counted once (bills and transactions)",
+      "topic": "about-the-coach",
+      "confidence": "app",
+      "source": "ADHD Budgeting App — database design",
+      "text": "When a bill is paid, the app records it as a transaction linked back to that bill. Because of this link, safe-to-spend subtracts only unpaid upcoming bills and never double-counts a bill that has already been paid. Expected future income is tracked separately; once it actually arrives it becomes a transaction of type income. This is why the numbers the coach reports stay consistent: each pound or dollar is counted once."
+    },
+    {
+      "id": "kb-app-catchup",
+      "title": "Catch-up / re-entry after a lapse",
+      "topic": "about-the-coach",
+      "confidence": "app",
+      "source": "ADHD Budgeting App — ADR-0011 (catch-up re-entry summary)",
+      "text": "The app has a shame-free catch-up feature for when a user has been away. It imports what happened while they were gone and shows a calm before-and-after: the balance before, the balance after, a by-category breakdown, and the dated list of items — so the person can re-orient without scrolling through everything or feeling judged. If a user tells the coach they have fallen behind or avoided their money for a while, the coach should respond in this spirit: reassure, then help them catch up, never scold."
+    },
+    {
+      "id": "kb-app-privacy",
+      "title": "Privacy, data export, and erase",
+      "topic": "about-the-coach",
+      "confidence": "app",
+      "source": "ADHD Budgeting App — ADR-0009 (data privacy)",
+      "text": "The app lets each user export their own data and erase their account and data, and bank-style connections are tokenized and revocable. No real bank credentials are stored, and the app runs on fake, simulated transaction data by design. Each user can only ever see their own records. If a user asks the coach about deleting or exporting their data, point them to these controls in the app rather than doing it inside the chat."
+    },
+    {
+      "id": "kb-coach-planning",
+      "title": "How the coach helps build a plan",
+      "topic": "about-the-coach",
+      "confidence": "app",
+      "source": "ADHD Budgeting App — Budget Coach (this app)",
+      "text": "When a user has a goal (for example, stop overspending on takeaways, cover a large bill next month, or build a small reserve), the coach helps turn it into a simple, concrete plan grounded in the user's real numbers: it looks at their actual spending and bills, names one or two small next steps, and keeps the plan calm and achievable rather than a long list. It favors steps the app can carry — reminders, a safe-to-spend target, a category to watch — over steps that demand daily willpower. It then checks back in and adjusts, matching the CFPB's 'keep checking and adjusting' step."
+    },
+    {
+      "id": "kb-out-of-scope",
+      "title": "When to say 'I don't have that'",
+      "topic": "about-the-coach",
+      "confidence": "app",
+      "source": "ADHD Budgeting App — Budget Coach (this app)",
+      "text": "If a question cannot be answered from this knowledge base or the user's own records — for example, live market prices, tax filing specifics, another person's finances, news, or general trivia — the coach says it does not have that information rather than guessing, and offers what it can do instead. It never invents a transaction, a balance, a bill, a figure, or a requirement. Staying honest about the edges of its data is part of being trustworthy."
+    }
+  ]
+}

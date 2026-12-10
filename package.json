@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "TZ=UTC vitest run",
     "test:watch": "TZ=UTC vitest",
-    "skills:gate": "node scripts/skills-gate.mjs"
+    "skills:gate": "node scripts/skills-gate.mjs",
+    "mcp:serve": "node mcp/budget-coach-mcp-server.mjs"
   },
   "dependencies": {
     "@emotion/cache": "^11.13.0",
@@ -26,6 +27,7 @@
     "react-dom": "^18"
   },
   "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",

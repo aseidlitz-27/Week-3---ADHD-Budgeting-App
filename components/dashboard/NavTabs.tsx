@@ -12,6 +12,7 @@ const TABS = [
   { label: "Bills", href: "/dashboard/bills" },
   { label: "Accounts", href: "/dashboard/accounts" },
   { label: "Settings", href: "/dashboard/settings" },
+  { label: "Budget Coach", href: "/chat" },
 ];
 
 export default function NavTabs() {

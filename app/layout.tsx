@@ -3,6 +3,7 @@ import { AppRouterCacheProvider } from "@mui/material-nextjs/v14-appRouter";
 import { ThemeProvider } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
 import theme from "./theme";
+import CoachWidget from "@/components/chat/CoachWidget";
 
 export const metadata: Metadata = {
   title: "ADHD Budget — money that carries the mental load",
@@ -24,6 +25,7 @@ export default function RootLayout({
           <ThemeProvider theme={theme}>
             <CssBaseline />
             {children}
+            <CoachWidget />
           </ThemeProvider>
         </AppRouterCacheProvider>
       </body>

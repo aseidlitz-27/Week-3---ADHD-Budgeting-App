@@ -10,7 +10,13 @@ import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import Chip from "@mui/material/Chip";
 import Alert from "@mui/material/Alert";
+import Snackbar from "@mui/material/Snackbar";
 import CircularProgress from "@mui/material/CircularProgress";
+import Dialog from "@mui/material/Dialog";
+import DialogTitle from "@mui/material/DialogTitle";
+import DialogContent from "@mui/material/DialogContent";
+import DialogContentText from "@mui/material/DialogContentText";
+import DialogActions from "@mui/material/DialogActions";
 
 export type Source = { title: string; source: string };
 export type Msg = {
@@ -20,7 +26,10 @@ export type Msg = {
   usedPersonalData?: boolean;
 };
 
-const STORAGE_KEY = "adhd-budget-coach-conversation";
+// Legacy key — earlier versions auto-saved the chat to the browser. We no
+// longer write it; this constant exists only so sign-out can scrub any stale
+// copy left on a device from before this change.
+const LEGACY_STORAGE_KEY = "adhd-budget-coach-conversation";
 
 const STARTERS = [
   "What's safe for me to spend right now?",
@@ -36,10 +45,14 @@ const GREETING: Msg = {
     "Hi — I'm your Budget Coach. I can talk through your own numbers and share ADHD-friendly budgeting ideas. I only use your data and a trusted knowledge base, never the open web — and if I don't have something, I'll say so. What's on your mind?",
 };
 
-/** Forget the saved conversation (e.g. on sign-out). */
+/**
+ * Scrub any conversation a previous version left in the browser (e.g. on
+ * sign-out). Saved chats now live in the user's account, not localStorage,
+ * so this only cleans up legacy data and never touches the saved copy.
+ */
 export function clearCoachConversation() {
   try {
-    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(LEGACY_STORAGE_KEY);
   } catch {
     /* ignore */
   }
@@ -56,40 +69,93 @@ export default function CoachConversation({
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // Saved-chat state. A conversation is kept ONLY when the user saves it.
+  const [hasSaved, setHasSaved] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [confirm, setConfirm] = useState<null | "save" | "forget">(null);
+  const [toast, setToast] = useState<string | null>(null);
+
   const endRef = useRef<HTMLDivElement>(null);
   const panel = maxWidth === false;
 
-  // Load any saved conversation once, on the client (avoids hydration mismatch).
+  // On mount, scrub any legacy browser copy, then restore a saved chat from
+  // the user's account if one exists. Nothing is written until the user saves.
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const saved = JSON.parse(raw) as Msg[];
-        if (Array.isArray(saved) && saved.length > 0) setMessages(saved);
+    clearCoachConversation();
+    let active = true;
+    (async () => {
+      try {
+        const res = await fetch("/api/coach/conversation", { cache: "no-store" });
+        if (!active || !res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data.messages) && data.messages.length > 0) {
+          setMessages(data.messages as Msg[]);
+          setHasSaved(true);
+        }
+      } catch {
+        /* no saved chat / offline — start fresh */
       }
-    } catch {
-      /* ignore corrupt storage */
-    }
+    })();
+    return () => {
+      active = false;
+    };
   }, []);
-
-  // Persist the conversation so it survives reloads and follows the user
-  // between the floating coach and the full-screen page.
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(messages.slice(-50)));
-    } catch {
-      /* ignore quota / privacy-mode errors */
-    }
-  }, [messages]);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading]);
 
+  // Real exchange = anything past the opening greeting.
+  const hasConversation = messages.length > 1;
+
   function newChat() {
     setMessages([GREETING]);
     setError(null);
-    clearCoachConversation();
+  }
+
+  async function saveChat() {
+    setConfirm(null);
+    setSaving(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/coach/conversation", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error ?? "Couldn't save your chat. Please try again.");
+      } else {
+        setHasSaved(true);
+        setToast("Chat saved to your account.");
+      }
+    } catch {
+      setError("Couldn't reach the server to save your chat.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function forgetChat() {
+    setConfirm(null);
+    setSaving(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/coach/conversation", { method: "DELETE" });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        setError(data.error ?? "Couldn't remove your saved chat.");
+      } else {
+        setHasSaved(false);
+        setToast("Saved chat removed.");
+      }
+    } catch {
+      setError("Couldn't reach the server to remove your saved chat.");
+    } finally {
+      setSaving(false);
+    }
   }
 
   async function send(text: string) {
@@ -148,11 +214,48 @@ export default function CoachConversation({
         px: panel ? 1.5 : undefined,
       }}
     >
-      {messages.length > 1 && (
-        <Box sx={{ display: "flex", justifyContent: "flex-end", pb: 0.5 }}>
-          <Button size="small" onClick={newChat}>
-            New chat
-          </Button>
+      {/* Toolbar: save / forget / new chat */}
+      {(hasConversation || hasSaved) && (
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 1,
+            pb: 0.5,
+          }}
+        >
+          <Box sx={{ minHeight: 24 }}>
+            {hasSaved && (
+              <Button
+                size="small"
+                color="inherit"
+                onClick={() => setConfirm("forget")}
+                disabled={saving}
+                sx={{ color: "text.secondary" }}
+              >
+                Forget saved chat
+              </Button>
+            )}
+          </Box>
+          <Stack direction="row" spacing={1}>
+            {hasConversation && (
+              <Button
+                size="small"
+                variant="outlined"
+                onClick={() => setConfirm("save")}
+                disabled={saving || loading}
+                startIcon={saving ? <CircularProgress size={14} /> : undefined}
+              >
+                Save chat
+              </Button>
+            )}
+            {hasConversation && (
+              <Button size="small" onClick={newChat} disabled={saving}>
+                New chat
+              </Button>
+            )}
+          </Stack>
         </Box>
       )}
 
@@ -251,6 +354,38 @@ export default function CoachConversation({
         Closed-RAG coach · answers only from your data + a trusted knowledge base
         {userEmail ? ` · ${userEmail}` : ""}
       </Typography>
+
+      {/* Confirm save / forget */}
+      <Dialog open={confirm !== null} onClose={() => setConfirm(null)}>
+        <DialogTitle>{confirm === "forget" ? "Remove saved chat?" : "Save this chat?"}</DialogTitle>
+        <DialogContent>
+          <DialogContentText>
+            {confirm === "forget"
+              ? "Your saved conversation will be deleted from your account. This can't be undone."
+              : "This conversation will be saved to your account. It'll be here when you log back in — on any device. Otherwise the chat is not kept after you leave."}
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setConfirm(null)}>Cancel</Button>
+          {confirm === "forget" ? (
+            <Button onClick={forgetChat} color="error" variant="contained" autoFocus>
+              Remove
+            </Button>
+          ) : (
+            <Button onClick={saveChat} variant="contained" autoFocus>
+              Save chat
+            </Button>
+          )}
+        </DialogActions>
+      </Dialog>
+
+      <Snackbar
+        open={toast !== null}
+        autoHideDuration={4000}
+        onClose={() => setToast(null)}
+        message={toast ?? ""}
+        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+      />
     </Container>
   );
 }

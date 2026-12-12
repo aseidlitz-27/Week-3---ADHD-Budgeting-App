@@ -50,3 +50,16 @@
   injection, out-of-scope abuse, cross-user data isolation).
 - No database schema change: the coach reads existing tables (`accounts`, `bills`,
   `categories`, `transactions`, `incomes`, `settings`) under the RLS already in place.
+
+## Operational note — token budget for reasoning models (2026-12-12)
+
+The free OpenRouter models in the fallback chain are **reasoning models**: they spend
+output tokens "thinking" before emitting the answer in `content`. With too small a
+`max_tokens` budget the entire allowance is consumed by hidden reasoning and the model
+returns **empty `content`** (`finish_reason: "length"`). When that happened across the
+whole chain (and the Gemma fallbacks were simultaneously rate-limited, HTTP 429), the
+coach surfaced a generic error that looked like an API-key failure but was not — the key
+was valid and unexpired. Fix: `chatComplete` now sends a generous default budget
+(1500 tokens) and, on an empty+truncated reply, retries the same model once with a larger
+budget before falling through. This is model configuration/tuning, not an architecture
+change, so it stays a note here rather than a new ADR.

@@ -59,7 +59,16 @@ export async function chatComplete(
   const key = apiKey();
   let lastErr = "";
 
+  // Many of OpenRouter's free models are *reasoning* models: they spend output
+  // tokens thinking before emitting the answer in `content`. With too small a
+  // budget the whole allowance goes to hidden reasoning and `content` comes back
+  // empty with finish_reason "length". So we give generous headroom, and if a
+  // reply is truncated to empty we retry the same model once with a bigger
+  // budget before falling through to the next model.
+  const baseBudget = opts.maxTokens ?? 1500;
+
   for (const model of CHAT_MODELS) {
+    let budget = baseBudget;
     for (let attempt = 0; attempt < 2; attempt++) {
       const res = await fetch(`${BASE_URL}/chat/completions`, {
         method: "POST",
@@ -72,18 +81,26 @@ export async function chatComplete(
           model,
           messages,
           temperature: opts.temperature ?? 0.3,
-          max_tokens: opts.maxTokens ?? 700,
+          max_tokens: budget,
         }),
       });
 
       if (res.ok) {
         const json = (await res.json()) as {
-          choices?: { message?: { content?: string } }[];
+          choices?: { message?: { content?: string }; finish_reason?: string }[];
         };
-        const content = json.choices?.[0]?.message?.content?.trim();
+        const choice = json.choices?.[0];
+        const content = choice?.message?.content?.trim();
         if (content) return content;
-        lastErr = `empty response from ${model}`;
-        break; // empty — try the next model, not the same one again
+        // Empty reply. If it was cut off by the token budget (a reasoning model
+        // that never reached its answer), retry once with more room; otherwise
+        // move on to the next model.
+        lastErr = `empty response from ${model} (finish=${choice?.finish_reason ?? "?"})`;
+        if (choice?.finish_reason === "length" && attempt === 0) {
+          budget = Math.min(budget * 2, 4000);
+          continue;
+        }
+        break;
       }
 
       lastErr = `${res.status} on ${model}: ${(await res.text().catch(() => "")).slice(0, 160)}`;
